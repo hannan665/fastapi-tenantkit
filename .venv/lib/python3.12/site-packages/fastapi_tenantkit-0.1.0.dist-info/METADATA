@@ -1,0 +1,39 @@
+Metadata-Version: 2.4
+Name: fastapi-tenantkit
+Version: 0.1.0
+Summary: Pluggable multi-tenant toolkit for FastAPI with PostgreSQL schema and database isolation.
+License: MIT
+Project-URL: Homepage, https://github.com/hannan665/fastapi-tenantkit
+Project-URL: Repository, https://github.com/hannan665/fastapi-tenantkit
+Project-URL: Issues, https://github.com/hannan665/fastapi-tenantkit/issues
+Keywords: fastapi,multi-tenant,saas,postgresql,sqlalchemy
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Framework :: FastAPI
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Topic :: Software Development :: Libraries :: Application Frameworks
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: sqlalchemy>=2.0.0
+Requires-Dist: asyncpg>=0.28.0
+Requires-Dist: PyJWT>=2.0.0
+Requires-Dist: pydantic-settings>=2.0.0
+Provides-Extra: redis
+Requires-Dist: redis>=5.0.0; extra == "redis"
+Provides-Extra: alembic
+Requires-Dist: alembic>=1.13.0; extra == "alembic"
+Provides-Extra: all
+Requires-Dist: redis>=5.0.0; extra == "all"
+Requires-Dist: alembic>=1.13.0; extra == "all"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
+Requires-Dist: httpx>=0.27.0; extra == "dev"
+Requires-Dist: anyio>=4.0.0; extra == "dev"
+Requires-Dist: asyncpg>=0.28.0; extra == "dev"
