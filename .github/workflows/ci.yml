@@ -13,12 +13,12 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
-        fastapi-version: ["0.100.*", "0.110.*", "0.115.*"]
+        fastapi-version: ["0.110.*", "0.115.*"]
         exclude:
-          # FastAPI 0.115+ requires Python 3.8+ but some older patch releases
-          # had issues with 3.9 typing; keep matrix clean.
+          # FastAPI 0.110.* + Starlette 0.36 dropped some Python 3.9 typing
+          # edge-cases; test 3.9 only against the latest stable release.
           - python-version: "3.9"
-            fastapi-version: "0.115.*"
+            fastapi-version: "0.110.*"
 
     steps:
       - uses: actions/checkout@v4

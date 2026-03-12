@@ -11,14 +11,24 @@ from typing import Any, Optional
 
 
 class TTLCache:
-    """A minimal async-safe in-memory TTL cache."""
+    """A minimal async-safe in-memory TTL cache.
+
+    The asyncio.Lock is created lazily on first use so that TTLCache()
+    can be instantiated outside an async context (required for Python 3.9
+    where asyncio.Lock() raises RuntimeError when no event loop is running).
+    """
 
     def __init__(self):
         self._store: dict = {}
-        self._lock = asyncio.Lock()
+        self._lock: Optional[asyncio.Lock] = None
+
+    def _get_lock(self) -> asyncio.Lock:
+        if self._lock is None:
+            self._lock = asyncio.Lock()
+        return self._lock
 
     async def get(self, key: str) -> Optional[Any]:
-        async with self._lock:
+        async with self._get_lock():
             entry = self._store.get(key)
             if entry is None:
                 return None
@@ -31,11 +41,11 @@ class TTLCache:
     async def set(self, key: str, value: Any, ttl: int) -> None:
         if ttl <= 0:
             return
-        async with self._lock:
+        async with self._get_lock():
             self._store[key] = (value, time.monotonic() + ttl)
 
     async def delete(self, key: str) -> None:
-        async with self._lock:
+        async with self._get_lock():
             self._store.pop(key, None)
 
 
