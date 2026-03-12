@@ -121,6 +121,48 @@ async def test_user_not_found_raises():
         await auth.validate_token(token, tenant_name="acme")
 
 
+# -- _check_tenant_claim (mirrors django-tenantkit TestTenantClaimCheck) -
+
+def test_check_tenant_claim_matching_passes(auth):
+    auth._check_tenant_claim({"tenant": "acme", "user_id": "1"}, "acme")  # no raise
+
+
+def test_check_tenant_claim_mismatch_raises(auth):
+    with pytest.raises(AuthenticationError, match="does not belong to this tenant"):
+        auth._check_tenant_claim({"tenant": "tenant_b"}, "tenant_a")
+
+
+def test_check_tenant_claim_missing_claim_passes(auth):
+    """Tokens without a tenant claim are allowed (backward compatible)."""
+    auth._check_tenant_claim({"user_id": "1"}, "acme")  # no raise
+
+
+@pytest.mark.asyncio
+async def test_cross_tenant_token_rejected():
+    """Token issued for tenant_b must be rejected when active tenant is tenant_a."""
+    from fastapi_tenantkit.tenancy.context import set_current_tenant, clear_context
+    clear_context()
+    set_current_tenant("tenant_a")
+    auth = _make_auth_user()
+    token = _make_token({"user_id": "u1", "tenant": "tenant_b"})
+    with pytest.raises(AuthenticationError, match="does not belong to this tenant"):
+        await auth.validate_token(token)
+    clear_context()
+
+
+@pytest.mark.asyncio
+async def test_correct_tenant_token_accepted():
+    """Token with matching tenant claim authenticates normally."""
+    from fastapi_tenantkit.tenancy.context import set_current_tenant, clear_context
+    clear_context()
+    set_current_tenant("acme")
+    auth = _make_auth_user()
+    token = _make_token({"user_id": "u1", "tenant": "acme"})
+    result = await auth.validate_token(token)
+    assert result["tenant"] == "acme"
+    clear_context()
+
+
 # -- helpers -------------------------------------------------------------
 
 def test_has_role():

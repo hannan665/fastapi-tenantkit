@@ -1,0 +1,83 @@
+name: Bug Report
+description: Report a bug in fastapi-tenantkit
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in the details below.
+
+  - type: input
+    id: version
+    attributes:
+      label: fastapi-tenantkit version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: e.g. 3.12
+    validations:
+      required: true
+
+  - type: input
+    id: fastapi-version
+    attributes:
+      label: FastAPI version
+      placeholder: e.g. 0.115.0
+    validations:
+      required: true
+
+  - type: input
+    id: sqlalchemy-version
+    attributes:
+      label: SQLAlchemy version
+      placeholder: e.g. 2.0.35
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Tenant mode
+      options:
+        - schema
+        - database
+        - not applicable
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      placeholder: A clear description of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure backend with mode='schema'
+        2. Send request without X-Tenant header
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback / error output
+      render: text
